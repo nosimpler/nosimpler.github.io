@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Build the public CV PDF from the master academic CV in ../ai-job-search.
+#   scripts/build-cv   ->   assets/files/Law_CV.pdf
+# The web copy drops the street address and phone number; the master is untouched.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+master="${CV_MASTER:-$root/../ai-job-search/cv/academic_cv_example.tex}"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+# Drop address/phone, and don't open fullscreen in browsers.
+grep -v -E '^[[:space:]]*\\(address|phone)(\[|\{)' "$master" \
+  | sed 's/pdfpagemode=FullScreen/pdfpagemode=UseNone/' > "$work/cv.tex"
+if grep -q -E '\\(address|phone)(\[|\{)' "$work/cv.tex"; then
+  echo "address/phone still present; not publishing" >&2; exit 1
+fi
+
+cd "$work"
+export TEXINPUTS="$(dirname "$master"):"
+# The master has a harmless hyperref option clash, so run non-stop (as the master
+# is built) and check that a PDF came out.
+lualatex -interaction=nonstopmode cv.tex > /dev/null || true
+lualatex -interaction=nonstopmode cv.tex > /dev/null || true
+[[ -s cv.pdf ]] || { echo "lualatex produced no PDF; see $work/cv.log" >&2; trap - EXIT; exit 1; }
+
+mkdir -p "$root/assets/files"
+cp cv.pdf "$root/assets/files/Law_CV.pdf"
+echo "Wrote assets/files/Law_CV.pdf"

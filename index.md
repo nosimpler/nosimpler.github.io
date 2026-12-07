@@ -13,6 +13,6 @@ My published work includes articles on how brain rhythms are generated and how t
 {% comment %}Restore when the About page is published:
 - [About](/about/): background and current interests.
 {% endcomment %}
-- [CV](/cv/): positions, education, skills and teaching.
+- [CV](/cv/): positions, education, skills and teaching ([PDF](/assets/files/Law_CV.pdf)).
 - [Publications](/publications/): papers and preprints.
 

@@ -3,6 +3,8 @@ permalink: /cv/
 title: "CV"
 ---
 
+**[Download the full CV (PDF)](/assets/files/Law_CV.pdf)**. The page below is a summary.
+
 ## Education
 
 **Boston University**, 2014  

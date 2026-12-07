@@ -76,6 +76,16 @@ The pages are in `_pages/` (about, cv, projects, publications, contact, ...), an
 the homepage is `index.md`. Edit the file, preview it, then commit and push. The
 top menu is defined in `_data/navigation.yml`.
 
+## Update the CV PDF
+
+The CV page links to `assets/files/Law_CV.pdf`, built from the master academic
+CV (`../ai-job-search/cv/academic_cv_example.tex`). After changing the master, run
+
+    scripts/build-cv
+
+and commit the new PDF. The web copy leaves out the street address and phone
+number. The master file is never changed.
+
 ## Unpublish something
 
 Delete the file (or move a post back to `_drafts/`), commit and push.
